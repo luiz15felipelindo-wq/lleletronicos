@@ -27,6 +27,9 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
+      - name: Prepare illustrative product photos
+        run: python3 scripts/download_images.py
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

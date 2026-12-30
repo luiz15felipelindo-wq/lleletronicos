@@ -1,213 +1,113 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Confira eletrônicos, utilidades e itens para casa na LLELETRONICOS. Monte seu carrinho e peça pelo WhatsApp." />
-  <title>LLELETRONICOS — Eletrônicos, Utilidades e Casa</title>
-  <style>
-    :root {
-      --bg: #0b0f17;
-      --card: #131a26;
-      --card-2: #192232;
-      --text: #f3f6fb;
-      --muted: #9aa7bd;
-      --accent: #22c55e;
-      --accent-2: #38bdf8;
-      --border: rgba(255,255,255,0.09);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; }
-    header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(11,15,23,0.92); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border); padding: 14px 18px;
-      display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap;
-    }
-    .brand { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.5px; }
-    .brand span { color: var(--accent); }
-    .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; flex: 1; justify-content: flex-end; }
-    input, select {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 9px 12px; font-size: 0.92rem; min-width: 170px;
-    }
-    .btn {
-      background: var(--accent); color: #052e16; font-weight: 700; border: none;
-      border-radius: 10px; padding: 9px 14px; cursor: pointer; font-size: 0.92rem;
-    }
-    .btn.secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
-    .hero {
-      padding: 28px 18px; max-width: 1120px; margin: 0 auto;
-      display: grid; gap: 10px;
-    }
-    .hero h1 { font-size: clamp(1.5rem, 4vw, 2.3rem); }
-    .hero p { color: var(--muted); max-width: 680px; }
-    .cats { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    .chip {
-      padding: 7px 13px; border-radius: 999px; background: var(--card);
-      border: 1px solid var(--border); color: var(--muted); cursor: pointer; font-size: 0.85rem;
-    }
-    .chip.active { background: var(--accent-2); color: #062233; font-weight: 700; border-color: transparent; }
-    .grid {
-      max-width: 1120px; margin: 0 auto; padding: 8px 18px 48px;
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px;
-    }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-    }
-    .badge {
-      display: inline-block; font-size: 0.74rem; padding: 3px 8px; border-radius: 999px;
-      background: var(--card-2); color: var(--accent-2); margin-bottom: 6px;
-    }
-    .price { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
-    .drawer {
-      position: fixed; right: 14px; bottom: 14px; width: min(380px, calc(100vw - 28px));
-      max-height: 75vh; overflow: auto; background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.55); display: none; z-index: 40;
-    }
-    .drawer.open { display: block; }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); }
-    .whatsapp { width: 100%; margin-top: 12px; background: #25d366; color: #052e16; font-weight: 800; }
-    footer { text-align: center; color: var(--muted); padding: 26px 18px; border-top: 1px solid var(--border); font-size: 0.85rem; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4">
+  <meta name="description" content="Explore eletrônicos, utilidades domésticas, decoração e novidades na LLE Eletrônicos. Catálogo de demonstração com preços estimados.">
+  <meta property="og:title" content="LLE Eletrônicos — boas ideias para o dia a dia">
+  <meta property="og:description" content="Eletrônicos, casa e utilidades em um só lugar. Catálogo demonstrativo.">
+  <meta property="og:type" content="website">
+  <title>LLE Eletrônicos | Tecnologia, casa e boas ideias</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23355d4d'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='sans-serif' font-size='24' font-weight='700' fill='white'%3ELLE%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
 </head>
 <body>
-  <header>
-    <div class="brand">LLE<span>LETRONICOS</span></div>
-    <div class="controls">
-      <input id="search" type="search" placeholder="Buscar produto..." aria-label="Buscar produto" />
-      <button class="btn secondary" id="toggleCart">Carrinho (<span id="cartCount">0</span>)</button>
-    </div>
+  <div class="demo-strip">LOJA DEMONSTRATIVA <span>•</span> Produtos, imagens, preços e ofertas são ilustrativos; disponibilidade e condições reais ainda precisam ser confirmadas.</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="LLE Eletrônicos — início"><span class="brand-mark">LLE</span><span class="brand-name">eletrônicos<small>TECNOLOGIA • CASA • UTILIDADES</small></span></a>
+    <form class="search" id="searchForm" role="search">
+      <label class="sr-only" for="searchInput">Buscar no catálogo</label>
+      <input id="searchInput" type="search" placeholder="O que você está procurando?" autocomplete="off">
+      <button aria-label="Buscar" type="submit">⌕</button>
+    </form>
+    <nav class="header-actions" aria-label="Atalhos">
+      <button class="text-action" data-action="account"><span class="action-icon">♙</span><span>Minha conta</span></button>
+      <button class="text-action" data-action="favorites"><span class="action-icon">♡</span><span>Favoritos <b id="favoriteCount">0</b></span></button>
+      <button class="cart-button" data-action="cart"><span> sacola </span><span class="cart-label">Carrinho</span><b id="cartCount">0</b></button>
+    </nav>
   </header>
+  <nav class="category-nav" id="categoryNav" aria-label="Categorias da loja"></nav>
 
-  <section class="hero">
-    <h1>Tecnologia, casa e utilidades com entrega rápida</h1>
-    <p>Catálogo inicial da LLELETRONICOS. Adicione itens ao carrinho e finalize o pedido direto no WhatsApp.</p>
-    <div class="cats" id="cats"></div>
-  </section>
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">IDEIAS QUE FACILITAM A ROTINA</span>
+        <h1>Seu dia a dia,<br><em>com mais praticidade.</em></h1>
+        <p>Descubra achados para sua casa, tecnologia e pequenos momentos. Uma vitrine demonstrativa para conhecer a LLE.</p>
+        <a class="button button-dark" href="#catalog">Explorar produtos <span aria-hidden="true">→</span></a>
+        <div class="hero-notes"><span>✓ Catálogo variado</span><span>✓ Preços demonstrativos</span><span>✓ Atendimento humano</span></div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Ambiente de casa com produtos para o dia a dia">
+        <div class="hero-orbit"></div><div class="hero-product-card"><span>SELEÇÃO LLE</span><strong>Pequenos achados,<br>grandes ideias.</strong><span>Vitrine demonstrativa</span></div>
+        <span class="hero-sticker">CASA<br>+ TECH</span>
+      </div>
+    </section>
 
-  <main class="grid" id="grid"></main>
+    <section class="trust-row wrap" aria-label="Informações da loja">
+      <div><span class="trust-icon">✳</span><span><b>Vitrine demonstrativa</b><small>Valores sujeitos a confirmação</small></span></div>
+      <div><span class="trust-icon">⌕</span><span><b>Ajuda para escolher</b><small>Fale com a equipe pelo WhatsApp</small></span></div>
+      <div><span class="trust-icon">↗</span><span><b>Frete a confirmar</b><small>Consulte antes de comprar</small></span></div>
+    </section>
 
-  <aside class="drawer" id="drawer" aria-label="Carrinho de compras">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <strong>Seu Carrinho</strong>
-      <button class="btn secondary" id="closeCart" style="padding:5px 10px;">Fechar</button>
-    </div>
-    <div id="cartItems"></div>
-    <div style="display:flex;justify-content:space-between;margin-top:12px;font-weight:800;">
-      <span>Total</span>
-      <span id="cartTotal">R$ 0,00</span>
-    </div>
-    <button class="btn whatsapp" id="sendWhatsApp">Finalizar no WhatsApp</button>
+    <section class="wrap category-feature">
+      <div class="section-heading"><div><span class="eyebrow">ESCOLHA POR CATEGORIA</span><h2>O que combina com você?</h2></div></div>
+      <div class="category-tiles" id="categoryTiles"></div>
+    </section>
+
+    <section class="campaign wrap" aria-label="Destaque da vitrine">
+      <div><span class="eyebrow">PREÇOS PARA EXPLORAR</span><h2>Boas ideias por<br>menos de R$ 40</h2><p>Uma seleção de itens acessíveis. Valores demonstrativos, não são ofertas confirmadas.</p><button class="button button-light" data-action="under40">Ver seleção <span aria-hidden="true">→</span></button></div>
+      <div class="campaign-stamp"><span>ACHADOS</span><strong>até<br>R$ 39,90</strong><small>PREÇOS DEMO</small></div>
+    </section>
+
+    <section class="catalog-section wrap" id="catalog">
+      <div class="section-heading catalog-heading">
+        <div><span class="eyebrow">VITRINE LLE</span><h2 id="catalogTitle">Explore o catálogo</h2><p class="catalog-subtitle">Produtos e preços demonstrativos — confirme modelo, disponibilidade e valor com a loja.</p></div>
+      </div>
+      <div class="catalog-tools">
+        <div class="filter-group"><label for="categoryFilter">Categoria</label><select id="categoryFilter"></select></div>
+        <div class="filter-group"><label for="priceFilter">Faixa de preço</label><select id="priceFilter"><option value="all">Todos os preços</option><option value="0-19.9">Até R$ 19,90</option><option value="20-39.9">R$ 20 a R$ 39,90</option><option value="40-69.9">R$ 40 a R$ 69,90</option><option value="70-99.9">R$ 70 a R$ 99,90</option><option value="100-9999">Acima de R$ 100</option></select></div>
+        <div class="filter-group sort-group"><label for="sortFilter">Ordenar por</label><select id="sortFilter"><option value="featured">Seleção da vitrine</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="popular">Destaques (curadoria demo)</option><option value="newest">Novidades demonstrativas</option></select></div>
+        <button class="filter-reset" id="resetFilters">Limpar filtros</button>
+      </div>
+      <div class="result-line"><span id="resultCount" aria-live="polite"></span><button class="filter-reset mobile-filter" id="showFilters">Filtros e ordenação</button></div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><span>⌕</span><h3>Nenhum produto encontrado</h3><p>Tente outro termo ou ajuste os filtros.</p><button class="button button-dark" id="emptyReset">Limpar filtros</button></div>
+    </section>
+
+    <section class="editorial wrap">
+      <div class="editorial-image"></div><div class="editorial-copy"><span class="eyebrow">CASA PRÁTICA, DO SEU JEITO</span><h2>Um detalhe pode<br>mudar a rotina.</h2><p>Organização, conforto e funcionalidade: explore ideias para diferentes cantinhos da casa.</p><button class="button button-dark" data-category="Casa e decoração">Ver casa & decoração <span aria-hidden="true">→</span></button></div>
+    </section>
+
+    <section class="review-note wrap"><span class="review-symbol">“</span><div><span class="eyebrow">OPINIÕES</span><h2>Queremos ouvir você.</h2><p>A loja ainda não tem avaliações verificadas de clientes. Não exibimos depoimentos fictícios.</p></div><span class="review-badge">AVALIAÇÕES<br>REAIS EM BREVE</span></section>
+
+    <section class="newsletter wrap"><div><span class="eyebrow">FIQUE POR DENTRO</span><h2>Novidades sem complicação.</h2><p>Cadastre seu e-mail nesta demonstração para ver como a experiência funcionaria.</p></div><form id="newsletterForm"><label class="sr-only" for="newsletterEmail">Seu e-mail</label><input id="newsletterEmail" type="email" placeholder="Seu melhor e-mail" required><button class="button button-dark" type="submit">Quero receber →</button><small>Simulação local: nenhum dado será enviado ou armazenado.</small></form></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main wrap"><div class="footer-brand"><a class="brand" href="#"><span class="brand-mark">LLE</span><span class="brand-name">eletrônicos<small>TECNOLOGIA • CASA • UTILIDADES</small></span></a><p>Boas ideias para a sua rotina.</p><span class="footer-demo">LOJA DEMONSTRATIVA — SEM VENDA OU PAGAMENTO ONLINE</span></div>
+      <div><b>Atendimento</b><a href="https://wa.me/5515997627981?text=Ol%C3%A1%2C%20quero%20tirar%20uma%20d%C3%BAvida%20sobre%20a%20vitrine%20LLE." target="_blank" rel="noopener noreferrer">Fale pelo WhatsApp</a><button data-action="track">Acompanhar pedido</button><button data-action="account">Minha conta (demonstração)</button></div>
+      <div><b>Informações</b><button data-action="about">Sobre esta vitrine</button><button data-action="delivery">Entrega e frete</button><button data-action="payments">Pagamentos</button></div>
+    </div><div class="footer-bottom wrap"><span>© 2026 LLE Eletrônicos</span><span>Catálogo ilustrativo. Preços, imagens e disponibilidade sujeitos a confirmação.</span><a href="#catalog">Voltar ao catálogo ↑</a></div>
+  </footer>
+
+  <button class="assistant-launcher" id="assistantLauncher" aria-label="Abrir assistente de compras"><span>✦</span><span>Ajuda para escolher</span></button>
+  <aside class="assistant-panel" id="assistantPanel" aria-label="Assistente demonstrativo" hidden>
+    <div class="assistant-head"><div><span class="assistant-spark">✦</span><span><b>Assistente LLE</b><small>Recomendações automáticas demonstrativas</small></span></div><button data-action="assistant-close" aria-label="Fechar assistente">×</button></div>
+    <div class="assistant-messages" id="assistantMessages"><p class="assistant-bubble">Oi! Posso ajudar a explorar o catálogo. O que você procura: tecnologia, organização, cozinha ou decoração?</p></div>
+    <form id="assistantForm"><label class="sr-only" for="assistantInput">Descreva o que procura</label><input id="assistantInput" placeholder="Ex.: organizar a cozinha"><button aria-label="Enviar mensagem">↑</button></form>
+    <small class="assistant-disclaimer">Assistente de demonstração baseado em palavras-chave; não é IA generativa e pode não entender todas as perguntas.</small>
   </aside>
 
-  <footer>LLELETRONICOS • Atendimento e pedidos via WhatsApp</footer>
-
-  <script>
-    const WHATSAPP_NUMBER = "5515997627981";
-
-    const PRODUCTS = [
-      { id: 1, name: "Fone Bluetooth TWS Pro", cat: "Eletrônicos", price: 89.90 },
-      { id: 2, name: "Carregador Turbo USB-C 30W", cat: "Eletrônicos", price: 54.90 },
-      { id: 3, name: "Smartwatch Série Fit", cat: "Acessórios", price: 129.90 },
-      { id: 4, name: "Cabo Magnético Reforçado", cat: "Acessórios", price: 29.90 },
-      { id: 5, name: "Escova Elétrica de Limpeza 360°", cat: "Utilidades", price: 89.90 },
-      { id: 6, name: "Mini Processador Portátil", cat: "Utilidades", price: 47.90 },
-      { id: 7, name: "Luminária LED Touch de Mesa", cat: "Decoração", price: 64.90 },
-      { id: 8, name: "Fita LED RGB 5m com Controle", cat: "Decoração", price: 49.90 }
-    ];
-
-    const CATEGORIES = ["Todos", ...new Set(PRODUCTS.map(p => p.cat))];
-    let activeCat = "Todos";
-    let cart = [];
-
-    const fmt = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-
-    function renderCats() {
-      const el = document.getElementById("cats");
-      el.innerHTML = CATEGORIES.map(c =>
-        `<button class="chip ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`
-      ).join("");
-      el.querySelectorAll(".chip").forEach(b => b.onclick = () => {
-        activeCat = b.dataset.cat;
-        renderCats();
-        renderProducts();
-      });
-    }
-
-    function renderProducts() {
-      const q = document.getElementById("search").value.trim().toLowerCase();
-      const filtered = PRODUCTS.filter(p =>
-        (activeCat === "Todos" || p.cat === activeCat) &&
-        (!q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q))
-      );
-      document.getElementById("grid").innerHTML = filtered.map(p => `
-        <article class="card">
-          <div>
-            <span class="badge">${p.cat}</span>
-            <h3>${p.name}</h3>
-          </div>
-          <div>
-            <div class="price">${fmt(p.price)}</div>
-            <button class="btn" style="width:100%;margin-top:8px;" onclick="addToCart(${p.id})">Adicionar</button>
-          </div>
-        </article>
-      `).join("") || `<p style="color:var(--muted)">Nenhum produto encontrado.</p>`;
-    }
-
-    window.addToCart = id => {
-      const item = cart.find(i => i.id === id);
-      if (item) item.qty += 1;
-      else {
-        const prod = PRODUCTS.find(p => p.id === id);
-        cart.push({ ...prod, qty: 1 });
-      }
-      renderCart();
-    };
-
-    window.changeQty = (id, delta) => {
-      const item = cart.find(i => i.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
-      renderCart();
-    };
-
-    function renderCart() {
-      const count = cart.reduce((s, i) => s + i.qty, 0);
-      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      document.getElementById("cartCount").textContent = count;
-      document.getElementById("cartTotal").textContent = fmt(total);
-      document.getElementById("cartItems").innerHTML = cart.length ? cart.map(i => `
-        <div class="row">
-          <div>
-            <div style="font-size:0.9rem;font-weight:600;">${i.name}</div>
-            <div style="font-size:0.8rem;color:var(--muted);">${fmt(i.price)}</div>
-          </div>
-          <div style="display:flex;gap:6px;align-items:center;">
-            <button class="btn secondary" style="padding:2px 8px;" onclick="changeQty(${i.id},-1)">-</button>
-            <span>${i.qty}</span>
-            <button class="btn secondary" style="padding:2px 8px;" onclick="changeQty(${i.id},1)">+</button>
-          </div>
-        </div>
-      `).join("") : `<p style="color:var(--muted);font-size:0.9rem;">Carrinho vazio.</p>`;
-    }
-
-    document.getElementById("search").oninput = renderProducts;
-    document.getElementById("toggleCart").onclick = () => document.getElementById("drawer").classList.toggle("open");
-    document.getElementById("closeCart").onclick = () => document.getElementById("drawer").classList.remove("open");
-    document.getElementById("sendWhatsApp").onclick = () => {
-      if (!cart.length) return alert("Adicione ao menos um produto.");
-      const lines = cart.map(i => `• ${i.qty}x ${i.name} (${fmt(i.price * i.qty)})`);
-      const total = fmt(cart.reduce((s, i) => s + i.price * i.qty, 0));
-      const msg = encodeURIComponent(`Olá LLELETRONICOS! Quero pedir:\n${lines.join("\n")}\nTotal: ${total}`);
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
-    };
-
-    renderCats();
-    renderProducts();
-    renderCart();
-  </script>
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-action="modal-close" aria-label="Fechar">×</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">Ative o JavaScript para explorar o catálogo demonstrativo.</p></noscript>
 </body>
 </html>
