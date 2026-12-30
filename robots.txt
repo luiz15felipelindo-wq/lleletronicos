@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://luiz15felipelindo-wq.github.io/lleletronicos/sitemap.xml

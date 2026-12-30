@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Confira eletrônicos, utilidades e itens para casa na LLELETRONICOS. Monte seu carrinho e peça pelo WhatsApp." />
+  <title>LLELETRONICOS — Eletrônicos, Utilidades e Casa</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --card-2: #192232;
+      --text: #f3f6fb;
+      --muted: #9aa7bd;
+      --accent: #22c55e;
+      --accent-2: #38bdf8;
+      --border: rgba(255,255,255,0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11,15,23,0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 14px 18px;
+      display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    }
+    .brand { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.5px; }
+    .brand span { color: var(--accent); }
+    .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; flex: 1; justify-content: flex-end; }
+    input, select {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 12px; font-size: 0.92rem; min-width: 170px;
+    }
+    .btn {
+      background: var(--accent); color: #052e16; font-weight: 700; border: none;
+      border-radius: 10px; padding: 9px 14px; cursor: pointer; font-size: 0.92rem;
+    }
+    .btn.secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .hero {
+      padding: 28px 18px; max-width: 1120px; margin: 0 auto;
+      display: grid; gap: 10px;
+    }
+    .hero h1 { font-size: clamp(1.5rem, 4vw, 2.3rem); }
+    .hero p { color: var(--muted); max-width: 680px; }
+    .cats { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .chip {
+      padding: 7px 13px; border-radius: 999px; background: var(--card);
+      border: 1px solid var(--border); color: var(--muted); cursor: pointer; font-size: 0.85rem;
+    }
+    .chip.active { background: var(--accent-2); color: #062233; font-weight: 700; border-color: transparent; }
+    .grid {
+      max-width: 1120px; margin: 0 auto; padding: 8px 18px 48px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .badge {
+      display: inline-block; font-size: 0.74rem; padding: 3px 8px; border-radius: 999px;
+      background: var(--card-2); color: var(--accent-2); margin-bottom: 6px;
+    }
+    .price { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
+    .drawer {
+      position: fixed; right: 14px; bottom: 14px; width: min(380px, calc(100vw - 28px));
+      max-height: 75vh; overflow: auto; background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.55); display: none; z-index: 40;
+    }
+    .drawer.open { display: block; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .whatsapp { width: 100%; margin-top: 12px; background: #25d366; color: #052e16; font-weight: 800; }
+    footer { text-align: center; color: var(--muted); padding: 26px 18px; border-top: 1px solid var(--border); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">LLE<span>LETRONICOS</span></div>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Buscar produto..." aria-label="Buscar produto" />
+      <button class="btn secondary" id="toggleCart">Carrinho (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Tecnologia, casa e utilidades com entrega rápida</h1>
+    <p>Catálogo inicial da LLELETRONICOS. Adicione itens ao carrinho e finalize o pedido direto no WhatsApp.</p>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <main class="grid" id="grid"></main>
+
+  <aside class="drawer" id="drawer" aria-label="Carrinho de compras">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong>Seu Carrinho</strong>
+      <button class="btn secondary" id="closeCart" style="padding:5px 10px;">Fechar</button>
+    </div>
+    <div id="cartItems"></div>
+    <div style="display:flex;justify-content:space-between;margin-top:12px;font-weight:800;">
+      <span>Total</span>
+      <span id="cartTotal">R$ 0,00</span>
+    </div>
+    <button class="btn whatsapp" id="sendWhatsApp">Finalizar no WhatsApp</button>
+  </aside>
+
+  <footer>LLELETRONICOS • Atendimento e pedidos via WhatsApp</footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "5515997627981";
+
+    const PRODUCTS = [
+      { id: 1, name: "Fone Bluetooth TWS Pro", cat: "Eletrônicos", price: 89.90 },
+      { id: 2, name: "Carregador Turbo USB-C 30W", cat: "Eletrônicos", price: 54.90 },
+      { id: 3, name: "Smartwatch Série Fit", cat: "Acessórios", price: 129.90 },
+      { id: 4, name: "Cabo Magnético Reforçado", cat: "Acessórios", price: 29.90 },
+      { id: 5, name: "Escova Elétrica de Limpeza 360°", cat: "Utilidades", price: 89.90 },
+      { id: 6, name: "Mini Processador Portátil", cat: "Utilidades", price: 47.90 },
+      { id: 7, name: "Luminária LED Touch de Mesa", cat: "Decoração", price: 64.90 },
+      { id: 8, name: "Fita LED RGB 5m com Controle", cat: "Decoração", price: 49.90 }
+    ];
+
+    const CATEGORIES = ["Todos", ...new Set(PRODUCTS.map(p => p.cat))];
+    let activeCat = "Todos";
+    let cart = [];
+
+    const fmt = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+    function renderCats() {
+      const el = document.getElementById("cats");
+      el.innerHTML = CATEGORIES.map(c =>
+        `<button class="chip ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`
+      ).join("");
+      el.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+        activeCat = b.dataset.cat;
+        renderCats();
+        renderProducts();
+      });
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p =>
+        (activeCat === "Todos" || p.cat === activeCat) &&
+        (!q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q))
+      );
+      document.getElementById("grid").innerHTML = filtered.map(p => `
+        <article class="card">
+          <div>
+            <span class="badge">${p.cat}</span>
+            <h3>${p.name}</h3>
+          </div>
+          <div>
+            <div class="price">${fmt(p.price)}</div>
+            <button class="btn" style="width:100%;margin-top:8px;" onclick="addToCart(${p.id})">Adicionar</button>
+          </div>
+        </article>
+      `).join("") || `<p style="color:var(--muted)">Nenhum produto encontrado.</p>`;
+    }
+
+    window.addToCart = id => {
+      const item = cart.find(i => i.id === id);
+      if (item) item.qty += 1;
+      else {
+        const prod = PRODUCTS.find(p => p.id === id);
+        cart.push({ ...prod, qty: 1 });
+      }
+      renderCart();
+    };
+
+    window.changeQty = (id, delta) => {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      renderCart();
+    };
+
+    function renderCart() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = fmt(total);
+      document.getElementById("cartItems").innerHTML = cart.length ? cart.map(i => `
+        <div class="row">
+          <div>
+            <div style="font-size:0.9rem;font-weight:600;">${i.name}</div>
+            <div style="font-size:0.8rem;color:var(--muted);">${fmt(i.price)}</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="btn secondary" style="padding:2px 8px;" onclick="changeQty(${i.id},-1)">-</button>
+            <span>${i.qty}</span>
+            <button class="btn secondary" style="padding:2px 8px;" onclick="changeQty(${i.id},1)">+</button>
+          </div>
+        </div>
+      `).join("") : `<p style="color:var(--muted);font-size:0.9rem;">Carrinho vazio.</p>`;
+    }
+
+    document.getElementById("search").oninput = renderProducts;
+    document.getElementById("toggleCart").onclick = () => document.getElementById("drawer").classList.toggle("open");
+    document.getElementById("closeCart").onclick = () => document.getElementById("drawer").classList.remove("open");
+    document.getElementById("sendWhatsApp").onclick = () => {
+      if (!cart.length) return alert("Adicione ao menos um produto.");
+      const lines = cart.map(i => `• ${i.qty}x ${i.name} (${fmt(i.price * i.qty)})`);
+      const total = fmt(cart.reduce((s, i) => s + i.price * i.qty, 0));
+      const msg = encodeURIComponent(`Olá LLELETRONICOS! Quero pedir:\n${lines.join("\n")}\nTotal: ${total}`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    };
+
+    renderCats();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
